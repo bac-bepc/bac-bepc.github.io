@@ -55,49 +55,61 @@ header p{margin:4px 0 0;font-size:13px;color:#e0f2fe}
 
 <header>
   <h1>BAC & BEPC</h1>
-  <p>🇧🇯 Bénin • Épreuves & corrigés • Hors-ligne</p>
+  <p>🇧🇯 Bénin • Examens officiels • Hors-ligne</p>
 </header>
 
+<!-- ÉTAPE 1 : DIPLÔME -->
 <div id="step1" class="card">
   <h2>Choisis ton diplôme</h2>
   <button class="btn" onclick="choisirDiplome('BAC')">🎓 BAC</button>
   <button class="btn green" onclick="choisirDiplome('BEPC')">📘 BEPC</button>
 </div>
 
+<!-- ÉTAPE 2 : SÉRIE -->
 <div id="step2" class="card hidden">
   <h2 id="titreSerie">Choisis ta série</h2>
   <div id="listeSeries"></div>
   <button class="btn back" onclick="retour(1)">⬅️ Retour</button>
 </div>
 
+<!-- ÉTAPE 3 : MATIÈRE -->
 <div id="step3" class="card hidden">
   <h2 id="titreMatiere">Choisis la matière</h2>
   <div id="listeMatieres"></div>
   <button class="btn back" onclick="retour(2)">⬅️ Retour</button>
 </div>
 
+<!-- ÉTAPE 4 : ANNÉE -->
 <div id="step4" class="card hidden">
-  <h2 id="titreEpreuves">Épreuves</h2>
-  <div id="listeEpreuves"></div>
+  <h2 id="titreAnnee">Choisis l'année</h2>
+  <div id="listeAnnees"></div>
   <button class="btn back" onclick="retour(3)">⬅️ Retour</button>
 </div>
 
+<!-- ÉTAPE 5 : ÉPREUVES -->
 <div id="step5" class="card hidden">
-  <h2 id="titreDetail">Épreuve</h2>
-  <div id="zonePdf"></div>
+  <h2 id="titreEpreuves">Épreuves</h2>
+  <div id="listeEpreuves"></div>
   <button class="btn back" onclick="retour(4)">⬅️ Retour</button>
 </div>
 
+<!-- ÉTAPE 6 : VISIONNEUSE -->
+<div id="step6" class="card hidden">
+  <h2 id="titreDetail">Épreuve</h2>
+  <div id="zonePdf"></div>
+  <button class="btn back" onclick="retour(5)">⬅️ Retour</button>
+</div>
+
 <p class="small" style="text-align:center;color:#e0f2fe">
-  BAC & BEPC • Site éducatif gratuit • 2026
+  BAC & BEPC • Examens officiels • 2026
 </p>
 </div>
 
 <script>
 const $ = id => document.getElementById(id);
-const CACHE_NAME = "bac-bepc-v2";
+const CACHE_NAME = "bac-bepc-v3";
 let DATA = [];
-let choix = { diplome: "", serie: "", matiere: "" };
+let choix = { diplome: "", serie: "", matiere: "", annee: "" };
 
 async function charger() {
   try {
@@ -117,12 +129,10 @@ if ("serviceWorker" in navigator) {
 }
 
 function afficher(step) {
-  for (let i = 1; i <= 5; i++) $("step"+i).classList.toggle("hidden", i !== step);
+  for (let i = 1; i <= 6; i++) $("step"+i).classList.toggle("hidden", i !== step);
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
-let etapeActuelle = 1;
 function aller(step) {
-  etapeActuelle = step;
   history.pushState({ step }, "", "#step"+step);
   afficher(step);
 }
@@ -130,10 +140,10 @@ function retour(step) { aller(step); }
 
 window.addEventListener("popstate", e => {
   const s = (e.state && e.state.step) || 1;
-  etapeActuelle = s;
   afficher(s);
 });
 
+/* 1. DIPLÔME */
 function choisirDiplome(d) {
   choix.diplome = d;
   const series = d === "BAC"
@@ -152,6 +162,7 @@ function choisirDiplome(d) {
   aller(2);
 }
 
+/* 2. SÉRIE */
 function choisirSerie(s) {
   choix.serie = s;
   const matieres = [...new Set(DATA
@@ -161,10 +172,11 @@ function choisirSerie(s) {
   $("titreMatiere").textContent = `${choix.diplome} ${s} — Matières`;
   $("listeMatieres").innerHTML = matieres.length
     ? matieres.map(m => `<button class="btn green" onclick="choisirMatiere('${m}')">${m}</button>`).join("")
-    : `<p class="small">Aucune matière disponible pour l'instant.</p>`;
+    : `<p class="small">Aucune matière officielle disponible pour l'instant.</p>`;
   aller(3);
 }
 
+/* 3. MATIÈRE -> ANNÉE */
 function choisirMatiere(m) {
   choix.matiere = m;
   const eps = DATA.filter(e =>
@@ -173,7 +185,29 @@ function choisirMatiere(m) {
     e.matiere === m
   );
 
-  $("titreEpreuves").textContent = `${choix.diplome} ${choix.serie} • ${m}`;
+  const annees = [...new Set(eps.map(e => e.annee))]
+    .sort((a, b) => b - a); // la plus récente en premier
+
+  $("titreAnnee").textContent = `${choix.diplome} ${choix.serie} • ${m} — Années`;
+  $("listeAnnees").innerHTML = annees.length
+    ? annees.map(an =>
+        `<button class="btn" onclick="choisirAnnee(${an})">📅 ${an}</button>`
+      ).join("")
+    : `<p class="small">Aucune épreuve officielle pour l'instant.</p>`;
+  aller(4);
+}
+
+/* 4. ANNÉE -> ÉPREUVES */
+function choisirAnnee(an) {
+  choix.annee = an;
+  const eps = DATA.filter(e =>
+    e.diplome === choix.diplome &&
+    (e.serie === choix.serie || choix.serie === "GENERAL") &&
+    e.matiere === choix.matiere &&
+    e.annee === an
+  );
+
+  $("titreEpreuves").textContent = `${choix.diplome} ${choix.serie} • ${choix.matiere} • ${an}`;
   $("listeEpreuves").innerHTML = eps.length
     ? eps.map((e, i) => `
         <div class="epreuve">
@@ -182,8 +216,8 @@ function choisirMatiere(m) {
           <button class="btn small" onclick="ouvrirEpreuve(${DATA.indexOf(e)})">📖 Ouvrir l'épreuve</button>
         </div>
       `).join("")
-    : `<p class="small">Aucune épreuve pour l'instant.</p>`;
-  aller(4);
+    : `<p class="small">Aucune épreuve pour cette année.</p>`;
+  aller(5);
   eps.forEach((e, i) => verifierCache(e.fichier, `badge-${i}`));
 }
 
@@ -195,6 +229,7 @@ async function verifierCache(url, badgeId) {
   } catch (_) {}
 }
 
+/* 5. ÉPREUVE -> PDF */
 function ouvrirEpreuve(index) {
   const e = DATA[index];
   $("titreDetail").textContent = e.titre;
@@ -215,7 +250,7 @@ function ouvrirEpreuve(index) {
 
     <p class="small" id="etatDl"></p>
   `;
-  aller(5);
+  aller(6);
 }
 
 async function telechargerHorsLigne(url, btn) {
