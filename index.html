@@ -58,35 +58,30 @@ header p{margin:4px 0 0;font-size:13px;color:#e0f2fe}
   <p>🇧🇯 Bénin • Épreuves & corrigés • Hors-ligne</p>
 </header>
 
-<!-- ÉTAPE 1 : DIPLÔME -->
 <div id="step1" class="card">
   <h2>Choisis ton diplôme</h2>
   <button class="btn" onclick="choisirDiplome('BAC')">🎓 BAC</button>
   <button class="btn green" onclick="choisirDiplome('BEPC')">📘 BEPC</button>
 </div>
 
-<!-- ÉTAPE 2 : SÉRIE -->
 <div id="step2" class="card hidden">
   <h2 id="titreSerie">Choisis ta série</h2>
   <div id="listeSeries"></div>
   <button class="btn back" onclick="retour(1)">⬅️ Retour</button>
 </div>
 
-<!-- ÉTAPE 3 : MATIÈRE -->
 <div id="step3" class="card hidden">
   <h2 id="titreMatiere">Choisis la matière</h2>
   <div id="listeMatieres"></div>
   <button class="btn back" onclick="retour(2)">⬅️ Retour</button>
 </div>
 
-<!-- ÉTAPE 4 : ÉPREUVES -->
 <div id="step4" class="card hidden">
   <h2 id="titreEpreuves">Épreuves</h2>
   <div id="listeEpreuves"></div>
   <button class="btn back" onclick="retour(3)">⬅️ Retour</button>
 </div>
 
-<!-- ÉTAPE 5 : VISIONNEUSE -->
 <div id="step5" class="card hidden">
   <h2 id="titreDetail">Épreuve</h2>
   <div id="zonePdf"></div>
@@ -202,25 +197,20 @@ async function verifierCache(url, badgeId) {
 
 function ouvrirEpreuve(index) {
   const e = DATA[index];
-  const nomFichier = e.fichier.split('/').pop();
   $("titreDetail").textContent = e.titre;
   $("zonePdf").innerHTML = `
     <p class="small">${e.pays} • ${e.diplome} ${e.serie} • ${e.matiere} • ${e.annee}</p>
 
     <a class="btn" href="${e.fichier}" target="_blank" rel="noopener">
-      📖 Ouvrir le PDF
+      📖 Ouvrir / Télécharger le PDF
     </a>
 
-    <a class="btn green" href="${e.fichier}" download="${nomFichier}">
-      📥 Télécharger sur le téléphone
-    </a>
-
-    <button class="btn" onclick="telechargerHorsLigne('${e.fichier}', this)">
+    <button class="btn green" onclick="telechargerHorsLigne('${e.fichier}', this)">
       💾 Garder dans l'app (hors-ligne)
     </button>
 
     <div class="note">
-      Si le PDF ne s'affiche pas dans cette fenêtre, appuie sur l'icône <b>↗</b> en haut à droite pour l'ouvrir dans Chrome.
+      Pour enregistrer le PDF sur ton téléphone, ouvre-le puis appuie sur l'icône de téléchargement dans Chrome. Si rien ne s'affiche ici, appuie sur <b>↗</b> en haut à droite.
     </div>
 
     <p class="small" id="etatDl"></p>
