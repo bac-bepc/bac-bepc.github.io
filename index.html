@@ -236,9 +236,9 @@ function ouvrirEpreuve(index) {
   $("zonePdf").innerHTML = `
     <p class="small">${e.pays} • ${e.diplome} ${e.serie} • ${e.matiere} • ${e.annee}</p>
 
-    <a class="btn" href="${e.fichier}" target="_blank" rel="noopener">
-      👁️ Lire l'épreuve (PDF)
-    </a>
+  <a class="btn" href="${e.fichier}" target="_blank" rel="noopener">
+  📖 Lire / Télécharger le PDF
+</a>
 
     <button class="btn green" onclick="telechargerHorsLigne('${e.fichier}', this)">
       💾 Garder hors-ligne
