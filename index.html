@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d8bf2">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<title>BAC & BEPC</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;padding:16px 14px 28px;font-family:Arial,sans-serif;
+  background:linear-gradient(180deg,#0d8bf2,#0057c9);background-attachment:fixed;
+  color:#0f172a;min-height:100vh;
+}
+.app{max-width:520px;margin:auto}
+header{text-align:center;color:#fff;margin-bottom:14px}
+header h1{margin:0;font-size:26px;letter-spacing:.5px}
+header p{margin:4px 0 0;font-size:13px;color:#e0f2fe}
+.card{
+  background:#fff;border-radius:20px;padding:16px;margin-bottom:14px;
+  box-shadow:0 8px 22px rgba(0,20,80,.22);
+}
+.card h2{margin:0 0 12px;font-size:16px;color:#0052cc}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  padding:14px;margin:8px 0;border:none;border-radius:14px;
+  background:#007bff;color:#fff;font-size:16px;font-weight:700;cursor:pointer;
+}
+.btn:active{transform:scale(.97);background:#0056b3}
+.btn.green{background:#16a34a}
+.btn.green:active{background:#15803d}
+.btn.back{background:#334155;font-size:14px;padding:11px}
+.btn.small{font-size:14px;padding:11px}
+.badge{
+  display:inline-block;background:#dcfce7;color:#166534;font-size:12px;
+  font-weight:700;padding:4px 9px;border-radius:8px;margin:4px 0;
+}
+.epreuve{
+  background:#f8fbff;border:1px solid #bfdbfe;border-radius:14px;
+  padding:12px;margin:10px 0;
+}
+.epreuve b{display:block;font-size:15px;color:#0f172a;margin-bottom:4px}
+.small{font-size:12px;color:#64748b}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header>
+  <h1>BAC & BEPC</h1>
+  <p>🇧🇯 Bénin • Épreuves & corrigés • Hors-ligne</p>
+</header>
+
+<!-- ÉTAPE 1 : DIPLÔME -->
+<div id="step1" class="card">
+  <h2>Choisis ton diplôme</h2>
+  <button class="btn" onclick="choisirDiplome('BAC')">🎓 BAC</button>
+  <button class="btn green" onclick="choisirDiplome('BEPC')">📘 BEPC</button>
+</div>
+
+<!-- ÉTAPE 2 : SÉRIE -->
+<div id="step2" class="card hidden">
+  <h2 id="titreSerie">Choisis ta série</h2>
+  <div id="listeSeries"></div>
+  <button class="btn back" onclick="retour(1)">⬅️ Retour</button>
+</div>
+
+<!-- ÉTAPE 3 : MATIÈRE -->
+<div id="step3" class="card hidden">
+  <h2 id="titreMatiere">Choisis la matière</h2>
+  <div id="listeMatieres"></div>
+  <button class="btn back" onclick="retour(2)">⬅️ Retour</button>
+</div>
+
+<!-- ÉTAPE 4 : ÉPREUVES -->
+<div id="step4" class="card hidden">
+  <h2 id="titreEpreuves">Épreuves</h2>
+  <div id="listeEpreuves"></div>
+  <button class="btn back" onclick="retour(3)">⬅️ Retour</button>
+</div>
+
+<!-- ÉTAPE 5 : VISIONNEUSE -->
+<div id="step5" class="card hidden">
+  <h2 id="titreDetail">Épreuve</h2>
+  <div id="zonePdf"></div>
+  <button class="btn back" onclick="retour(4)">⬅️ Retour</button>
+</div>
+
+<p class="small" style="text-align:center;color:#e0f2fe">
+  BAC & BEPC • Site éducatif gratuit • 2026
+</p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let DATA = [];
+let choix = { diplome: "", serie: "", matiere: "" };
+
+async function charger() {
+  try {
+    const res = await fetch("./data/epreuves.json", { cache: "no-store" });
+    DATA = await res.json();
+  } catch (e) {
+    try {
+      DATA = await (await fetch("./data/epreuves.json")).json();
+    } catch (e2) { DATA = []; }
+  }
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  });
+}
+
+function afficher(step) {
+  for (let i = 1; i <= 5; i++) $("step"+i).classList.toggle("hidden", i !== step);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+let etapeActuelle = 1;
+function aller(step) { etapeActuelle = step; history.pushState({ step }, "", "#step"+step); afficher(step); }
+function retour(step) { aller(step); }
+
+window.addEventListener("popstate", e => {
+  const s = (e.state && e.state.step) || 1;
+  etapeActuelle = s; afficher(s);
+});
+
+function choisirDiplome(d) {
+  choix.diplome = d;
+  const series = d === "BAC"
+    ? [ { code: "D", label: "BAC D - Sciences" }, { code: "C", label: "BAC C - Maths & Sciences" }, { code: "A", label: "BAC A - Littéraire" }, { code: "G", label: "BAC G - Gestion" } ]
+    : [ { code: "GENERAL", label: "BEPC - Général" } ];
+
+  $("titreSerie").textContent = d + " — Choisis ta série";
+  $("listeSeries").innerHTML = series.map(s =>
+    `<button class="btn" onclick="choisirSerie('${s.code}')">${s.label}</button>`
+  ).join("");
+  aller(2);
+}
+
+function choisirSerie(s) {
+  choix.serie = s;
+  const matieres = [...new Set(DATA
+    .filter(e => e.diplome === choix.diplome && (e.serie === s || s === "GENERAL"))
+    .map(e => e.matiere))];
+
+  $("titreMatiere").textContent = `${choix.diplome} ${s} — Matières`;
+  $("listeMatieres").innerHTML = matieres.length
+    ? matieres.map(m => `<button class="btn green" onclick="choisirMatiere('${m}')">${m}</button>`).join("")
+    : `<p class="small">Aucune matière disponible pour l'instant.</p>`;
+  aller(3);
+}
+
+function choisirMatiere(m) {
+  choix.matiere = m;
+  const eps = DATA.filter(e => e.diplome === choix.diplome && (e.serie === choix.serie || choix.serie === "GENERAL") && e.matiere === m);
+
+  $("titreEpreuves").textContent = `${choix.diplome} ${choix.serie} • ${m}`;
+  $("listeEpreuves").innerHTML = eps.length
+    ? eps.map((e, i) => `
+        <div class="epreuve">
+          <b>${e.titre}</b>
+          <span class="badge" id="badge-${i}">Disponible</span>
+          <button class="btn small" onclick="ouvrirEpreuve(${DATA.indexOf(e)})">📖 Ouvrir l'épreuve</button>
+        </div>
+      `).join("")
+    : `<p class="small">Aucune épreuve pour l'instant.</p>`;
+  aller(4);
+  eps.forEach((e, i) => verifierCache(e.fichier, `badge-${i}`));
+}
+
+async function verifierCache(url, badgeId) {
+  try {
+    const cached = await caches.match(url);
+    const b = $(badgeId);
+    if (b && cached) { b.textContent = "✅ Hors-ligne"; }
+  } catch (_) {}
+}
+
+function ouvrirEpreuve(index) {
+  const e = DATA[index];
+  $("titreDetail").textContent = e.titre;
+  $("zonePdf").innerHTML = `
+    <p class="small">${e.pays} • ${e.diplome} ${e.serie} • ${e.matiere} • ${e.annee}</p>
+    <button class="btn" onclick="window.open('${e.fichier}', '_blank')">📖 Ouvrir le PDF</button>
+    <button class="btn green" onclick="telechargerHorsLigne('${e.fichier}', this)">📥 Télécharger pour hors-ligne</button>
+    <p class="small" id="etatDl"></p>
+  `;
+  aller(5);
+}
+
+async function telechargerHorsLigne(url, btn) {
+  btn.textContent = "⏳ Téléchargement...";
+  btn.disabled = true;
+  try {
+    const cache = await caches.open("bac-bepc-v1");
+    const res = await fetch(url);
+    if (!res.ok) throw new Error();
+    await cache.put(url, res.clone());
+    btn.textContent = "✅ Disponible hors-ligne";
+    const etat = $("etatDl");
+    if (etat) etat.textContent = "Cette épreuve est maintenant enregistrée sur ton téléphone.";
+  } catch (e) {
+    btn.textContent = "❌ Échec — vérifie la connexion";
+    btn.disabled = false;
+  }
+}
+
+charger().then(() => {
+  history.replaceState({ step: 1 }, "", "#step1");
+});
+</script>
+</body>
+</html>
