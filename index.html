@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0d8bf2">
 <link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-512.png">
 <title>BAC & BEPC</title>
 <style>
 *{box-sizing:border-box}
@@ -48,6 +50,14 @@ header p{margin:4px 0 0;font-size:13px;color:#e0f2fe}
   background:#fff7ed;border:1px solid #fdba74;color:#9a3412;
   border-radius:10px;padding:8px 10px;font-size:12px;margin-top:8px;
 }
+.install-container{display:none;text-align:center;margin-bottom:12px}
+.install-btn{
+  background:#ffffff;color:#0052cc;padding:10px 18px;border:none;
+  border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;
+  box-shadow:0 4px 14px rgba(0,0,0,.2);display:inline-flex;
+  align-items:center;gap:8px;
+}
+.install-btn:active{transform:scale(.96)}
 </style>
 </head>
 <body>
@@ -57,6 +67,10 @@ header p{margin:4px 0 0;font-size:13px;color:#e0f2fe}
   <h1>BAC & BEPC</h1>
   <p>🇧🇯 Bénin • Examens officiels • Hors-ligne</p>
 </header>
+
+<div class="install-container" id="installContainer">
+  <button class="install-btn" id="installBtn">📲 Installer l'application</button>
+</div>
 
 <!-- ÉTAPE 1 : DIPLÔME -->
 <div id="step1" class="card">
@@ -107,7 +121,7 @@ header p{margin:4px 0 0;font-size:13px;color:#e0f2fe}
 
 <script>
 const $ = id => document.getElementById(id);
-const CACHE_NAME = "bac-bepc-v4";
+const CACHE_NAME = "bac-bepc-v5";
 let DATA = [];
 let choix = { diplome: "", serie: "", matiere: "", annee: "" };
 
@@ -127,6 +141,24 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(()=>{});
   });
 }
+
+/* Installation PWA */
+let deferredPrompt;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  $("installContainer").style.display = "block";
+});
+$("installBtn").addEventListener("click", async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  if (outcome === "accepted") $("installContainer").style.display = "none";
+  deferredPrompt = null;
+});
+window.addEventListener("appinstalled", () => {
+  $("installContainer").style.display = "none";
+});
 
 function afficher(step) {
   for (let i = 1; i <= 6; i++) $("step"+i).classList.toggle("hidden", i !== step);
@@ -236,9 +268,9 @@ function ouvrirEpreuve(index) {
   $("zonePdf").innerHTML = `
     <p class="small">${e.pays} • ${e.diplome} ${e.serie} • ${e.matiere} • ${e.annee}</p>
 
-  <a class="btn" href="${e.fichier}" target="_blank" rel="noopener">
-  📖 Lire / Télécharger le PDF
-</a>
+    <a class="btn" href="${e.fichier}" target="_blank" rel="noopener">
+      📖 Lire / Télécharger le PDF
+    </a>
 
     <button class="btn green" onclick="telechargerHorsLigne('${e.fichier}', this)">
       💾 Garder hors-ligne
