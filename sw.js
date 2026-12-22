@@ -1,5 +1,10 @@
-const CACHE_NAME = "bac-bepc-v1";
-const CORE = ["./", "./index.html", "./data/epreuves.json"];
+const CACHE_NAME = "bac-bepc-v2";
+const CORE = [
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./data/epreuves.json"
+];
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
@@ -25,10 +30,17 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const req = event.request;
   if (req.method !== "GET") return;
+
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  if (req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith(".json") || url.pathname.endsWith("/")) {
+  const isHTMLorJSON =
+    req.mode === "navigate" ||
+    url.pathname.endsWith(".html") ||
+    url.pathname.endsWith(".json") ||
+    url.pathname.endsWith("/");
+
+  if (isHTMLorJSON) {
     event.respondWith((async () => {
       try {
         const res = await fetch(req);
@@ -38,7 +50,11 @@ self.addEventListener("fetch", event => {
         }
         return res;
       } catch (_) {
-        return (await caches.match(req, { ignoreSearch: true })) || (await caches.match("./index.html")) || (await caches.match("./")) || new Response("Hors ligne", { status: 503 });
+        const cached =
+          (await caches.match(req, { ignoreSearch: true })) ||
+          (await caches.match("./index.html")) ||
+          (await caches.match("./"));
+        return cached || new Response("Hors ligne", { status: 503 });
       }
     })());
     return;
