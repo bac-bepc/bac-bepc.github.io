@@ -4,10 +4,53 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0d8bf2">
+<meta name="author" content="SAVY Kokou Emmanuel Junior">
+<meta name="description" content="BAC & BEPC - Épreuves et corrigés des examens officiels au Bénin. Consultation et téléchargement hors-ligne.">
+<meta name="keywords" content="BAC, BEPC, Bénin, épreuves, corrigés, examens officiels, PDF, hors-ligne, SAVY Kokou Emmanuel Junior">
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-512.png">
-<title>BAC & BEPC</title>
+<meta property="og:title" content="BAC & BEPC">
+<meta property="og:description" content="Épreuves et corrigés des examens officiels du BAC et du BEPC au Bénin - Hors-ligne.">
+<meta property="og:image" content="https://bac-bepc.github.io/icon-512.png">
+<meta property="og:type" content="website">
+<title>BAC & BEPC - Examens officiels Bénin</title>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://bac-bepc.github.io/#website",
+      "url": "https://bac-bepc.github.io/",
+      "name": "BAC & BEPC",
+      "description": "Épreuves et corrigés des examens officiels du BAC et du BEPC au Bénin.",
+      "inLanguage": "fr"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://bac-bepc.github.io/#app",
+      "name": "BAC & BEPC",
+      "operatingSystem": "Android, iOS, Windows",
+      "applicationCategory": "EducationalApplication",
+      "url": "https://bac-bepc.github.io/",
+      "description": "Épreuves et corrigés du BAC et du BEPC au Bénin, consultables et téléchargeables hors-ligne.",
+      "author": {
+        "@type": "Person",
+        "name": "SAVY Kokou Emmanuel Junior",
+        "url": "https://github.com/Emmanuel-jsk"
+      },
+      "creator": {
+        "@type": "Person",
+        "name": "SAVY Kokou Emmanuel Junior",
+        "url": "https://github.com/Emmanuel-jsk"
+      }
+    }
+  ]
+}
+</script>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -58,6 +101,87 @@ header p{margin:4px 0 0;font-size:13px;color:#e0f2fe}
   align-items:center;gap:8px;
 }
 .install-btn:active{transform:scale(.96)}
+
+/* FOOTER */
+footer{text-align:center;color:#e0f2fe;padding:14px 0 4px;font-size:12px;line-height:1.6}
+footer .creator-line{font-weight:700;color:#ffffff;margin-top:4px}
+#aboutLink{
+  display:inline-block;margin-top:6px;padding:6px 14px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  border-radius:20px;color:#fff;font-weight:700;font-size:12px;cursor:pointer;
+  text-decoration:none;
+}
+#aboutLink:active{transform:scale(.96)}
+
+/* MODAL À PROPOS */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(2,12,40,.75);
+  display:none;justify-content:center;align-items:center;
+  z-index:100;backdrop-filter:blur(3px);padding:14px;
+}
+.modal-overlay.active{display:flex}
+.about-modal{
+  background:#fff;border-radius:24px;width:100%;max-width:460px;
+  max-height:86vh;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,.45);
+  overflow:hidden;color:#0f172a;
+}
+.about-hero{
+  background:linear-gradient(135deg,#007bff,#0047b3);
+  color:#fff;text-align:center;padding:22px 16px 18px;
+}
+.about-hero img{
+  width:76px;height:76px;border-radius:20px;
+  box-shadow:0 6px 18px rgba(0,0,0,.35);margin-bottom:8px;
+  border:2px solid rgba(255,255,255,.6);
+}
+.about-hero h2{margin:0;font-size:20px;letter-spacing:.5px}
+.about-hero p{margin:4px 0 0;font-size:12px;color:#dbeafe}
+.about-body{padding:18px 18px 20px}
+.about-body p{
+  margin:0 0 12px;font-size:13.5px;line-height:1.6;color:#334155;
+}
+.creator-card{
+  background:linear-gradient(180deg,#f8fbff,#eef6ff);
+  border:1.5px solid #bfdbfe;border-radius:16px;
+  padding:14px;margin:14px 0;text-align:center;
+  box-shadow:0 4px 12px rgba(0,80,200,.08);
+}
+.creator-label{
+  font-size:11px;text-transform:uppercase;letter-spacing:1px;
+  color:#0052cc;font-weight:800;margin-bottom:6px;
+}
+.creator-name{
+  font-size:18px;font-weight:900;color:#0f172a;
+  margin-bottom:4px;line-height:1.3;
+}
+.creator-role{
+  font-size:12.5px;color:#475569;font-weight:600;
+}
+.creator-bio{
+  margin:10px 0 0;font-size:12.5px;line-height:1.55;color:#334155;
+  font-style:italic;
+}
+.creator-badge{
+  display:inline-block;margin-top:10px;padding:4px 10px;
+  background:#dcfce7;color:#166534;border-radius:999px;
+  font-size:11px;font-weight:800;
+}
+.about-links{
+  display:flex;flex-direction:column;gap:8px;margin:14px 0 16px;
+}
+.about-link-item{
+  display:flex;align-items:center;justify-content:space-between;
+  background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;
+  padding:10px 12px;font-size:13px;color:#0f172a;text-decoration:none;
+  font-weight:600;
+}
+.about-link-item span:last-child{color:#0052cc;font-weight:800}
+.about-close{
+  width:100%;padding:13px;border:none;border-radius:14px;
+  background:#007bff;color:#fff;font-weight:800;font-size:15px;
+  cursor:pointer;
+}
+.about-close:active{background:#0056b3}
 </style>
 </head>
 <body>
@@ -114,14 +238,57 @@ header p{margin:4px 0 0;font-size:13px;color:#e0f2fe}
   <button class="btn back" onclick="retour(5)">⬅️ Retour</button>
 </div>
 
-<p class="small" style="text-align:center;color:#e0f2fe">
-  BAC & BEPC • Examens officiels • 2026
-</p>
+<footer>
+  BAC & BEPC • Examens officiels • 2026<br>
+  <div class="creator-line">Créé par SAVY Kokou Emmanuel Junior</div>
+  <span id="aboutLink">ℹ️ À propos / Créateur</span>
+</footer>
+</div>
+
+<!-- MODAL À PROPOS / CRÉATEUR -->
+<div class="modal-overlay" id="aboutModal">
+  <div class="about-modal">
+    <div class="about-hero">
+      <img src="https://bac-bepc.github.io/icon-192.png" alt="BAC & BEPC" onerror="this.style.display='none'">
+      <h2>BAC & BEPC</h2>
+      <p>Épreuves & corrigés • Bénin 🇧🇯</p>
+    </div>
+
+    <div class="about-body">
+      <p>
+        <strong>BAC & BEPC</strong> est une application éducative gratuite qui permet aux élèves et candidats de consulter et d'enregistrer les épreuves officielles du BAC et du BEPC au Bénin, directement sur leur téléphone — même sans internet.
+      </p>
+
+      <div class="creator-card">
+        <div class="creator-label">Créateur de l'application</div>
+        <div class="creator-name">SAVY Kokou Emmanuel Junior</div>
+        <div class="creator-role">Développeur & créateur d'applications éducatives</div>
+        <p class="creator-bio">
+          Créateur d'applications éducatives et passionné de la langue anglaise, je mets la technologie au service de la réussite scolaire.
+        </p>
+        <div class="creator-badge">✅ Application originale</div>
+      </div>
+
+      <div class="about-links">
+        <a class="about-link-item" href="https://bac-bepc.github.io/" target="_blank" rel="noopener">
+          <span>🌐 Site officiel</span><span>bac-bepc.github.io</span>
+        </a>
+        <a class="about-link-item" href="https://wa.me/2290197262464" target="_blank" rel="noopener">
+          <span>💬 WhatsApp</span><span>+229 01 97 26 24 64</span>
+        </a>
+        <a class="about-link-item" href="mailto:schoolconnect852005@gmail.com">
+          <span>📧 Email</span><span>schoolconnect852005@gmail.com</span>
+        </a>
+      </div>
+
+      <button class="about-close" id="closeAboutBtn">Fermer</button>
+    </div>
+  </div>
 </div>
 
 <script>
 const $ = id => document.getElementById(id);
-const CACHE_NAME = "bac-bepc-v5";
+const CACHE_NAME = "bac-bepc-v6";
 let DATA = [];
 let choix = { diplome: "", serie: "", matiere: "", annee: "" };
 
@@ -158,6 +325,20 @@ $("installBtn").addEventListener("click", async () => {
 });
 window.addEventListener("appinstalled", () => {
   $("installContainer").style.display = "none";
+});
+
+/* À propos */
+$("aboutLink").addEventListener("click", () => {
+  $("aboutModal").classList.add("active");
+});
+$("closeAboutBtn").addEventListener("click", () => {
+  $("aboutModal").classList.remove("active");
+});
+$("aboutModal").addEventListener("click", e => {
+  if (e.target === $("aboutModal")) $("aboutModal").classList.remove("active");
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") $("aboutModal").classList.remove("active");
 });
 
 function afficher(step) {
@@ -306,5 +487,9 @@ charger().then(() => {
   history.replaceState({ step: 1 }, "", "#step1");
 });
 </script>
+
+<script data-goatcounter="https://bac-bepc.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+
 </body>
 </html>
