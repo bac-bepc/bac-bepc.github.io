@@ -1,0 +1,11 @@
+{
+  "name": "BAC & BEPC",
+  "short_name": "BAC & BEPC",
+  "description": "Épreuves et corrigés du BAC et du BEPC au Bénin - Consultation et téléchargement hors-ligne.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d8bf2",
+  "theme_color": "#0d8bf2",
+  "orientation": "portrait",
+  "icons": []
+}
