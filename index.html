@@ -107,7 +107,7 @@ header p{margin:4px 0 0;font-size:13px;color:#e0f2fe}
 
 <script>
 const $ = id => document.getElementById(id);
-const CACHE_NAME = "bac-bepc-v3";
+const CACHE_NAME = "bac-bepc-v4";
 let DATA = [];
 let choix = { diplome: "", serie: "", matiere: "", annee: "" };
 
@@ -186,7 +186,7 @@ function choisirMatiere(m) {
   );
 
   const annees = [...new Set(eps.map(e => e.annee))]
-    .sort((a, b) => b - a); // la plus récente en premier
+    .sort((a, b) => b - a);
 
   $("titreAnnee").textContent = `${choix.diplome} ${choix.serie} • ${m} — Années`;
   $("listeAnnees").innerHTML = annees.length
@@ -213,7 +213,7 @@ function choisirAnnee(an) {
         <div class="epreuve">
           <b>${e.titre}</b>
           <span class="badge" id="badge-${i}">Disponible</span>
-          <button class="btn small" onclick="ouvrirEpreuve(${DATA.indexOf(e)})">📖 Ouvrir l'épreuve</button>
+          <button class="btn small" onclick="ouvrirEpreuve(${DATA.indexOf(e)})">👁️ Voir l'épreuve</button>
         </div>
       `).join("")
     : `<p class="small">Aucune épreuve pour cette année.</p>`;
@@ -237,15 +237,15 @@ function ouvrirEpreuve(index) {
     <p class="small">${e.pays} • ${e.diplome} ${e.serie} • ${e.matiere} • ${e.annee}</p>
 
     <a class="btn" href="${e.fichier}" target="_blank" rel="noopener">
-      📖 Ouvrir / Télécharger le PDF
+      👁️ Lire l'épreuve (PDF)
     </a>
 
     <button class="btn green" onclick="telechargerHorsLigne('${e.fichier}', this)">
-      💾 Garder dans l'app (hors-ligne)
+      💾 Garder hors-ligne
     </button>
 
     <div class="note">
-      Pour enregistrer le PDF sur ton téléphone, ouvre-le puis appuie sur l'icône de téléchargement dans Chrome. Si rien ne s'affiche ici, appuie sur <b>↗</b> en haut à droite.
+      L'épreuve s'ouvre d'abord pour lecture. Pour l'enregistrer dans ton téléphone, appuie sur l'icône de téléchargement dans Chrome. Si rien ne s'affiche, appuie sur <b>↗</b> en haut à droite.
     </div>
 
     <p class="small" id="etatDl"></p>
