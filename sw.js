@@ -1,9 +1,11 @@
-const CACHE_NAME = "bac-bepc-v4";
+const CACHE_NAME = "bac-bepc-v5";
 const CORE = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./data/epreuves.json"
+  "./data/epreuves.json",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", event => {
