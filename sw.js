@@ -1,4 +1,4 @@
-const CACHE_NAME = "bac-bepc-v6";
+const CACHE_NAME = "bac-bepc-v7";
 const CORE = [
   "./",
   "./index.html",
